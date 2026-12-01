@@ -3,6 +3,7 @@ import { randomUUID } from "node:crypto";
 import { getRoom } from "./room.js";
 import { app } from "./http.js";
 import { createServer } from "node:http";
+import { addMessage } from "./room.js";
 
 const server = createServer(app);
 
@@ -61,6 +62,18 @@ wss.on("connection", function (socket) {
           payload: { room },
         }),
       );
+
+      const roomData = getRoom(room);
+      if (!roomData) return;
+
+      socket.send(
+        JSON.stringify({
+          type: "history",
+          payload: {
+            messages:roomData.messages,
+          },
+        }),
+      );
     }
 
     if (data.type == "message") {
@@ -82,15 +95,21 @@ wss.on("connection", function (socket) {
         return;
       }
 
+      const message = {
+        id: randomUUID(),
+        username: username.trim(),
+        text: text.trim(),
+        timestamp: new Date().toISOString(),
+      };
+
       const outgoingMessage = JSON.stringify({
         type: "message",
-        payload: {
-          id: randomUUID(),
-          username: username.trim(),
-          text: text.trim(),
-          timestamp: new Date().toISOString(),
-        },
+        payload: message,
       });
+
+      if (!addMessage(room, message)) {
+        return;
+      }
 
       for (const [client, clientRoom] of users) {
         if (clientRoom === room && client.readyState == WebSocket.OPEN) {

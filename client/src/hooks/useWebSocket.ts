@@ -45,6 +45,19 @@ export function useWebSocket(roomId: string) {
           ]);
         }
 
+        if (data.type === "history") {
+          const history = data.payload.messages;
+
+          const formattedHistory = history.map(
+            (msg: Omit<Message, "timestamp"> & { timestamp: string }) => ({
+              ...msg,
+              timestamp: new Date(msg.timestamp),
+            }),
+          );
+
+          setMessages(formattedHistory);
+        }
+
         if (data.type === "error") {
           console.error(data.payload?.message);
         }

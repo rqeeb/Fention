@@ -1,10 +1,10 @@
 import { randomInt } from "node:crypto";
 
 interface Message {
-  is: string;
+  id: string;
   username: string;
   text: string;
-  timestamp: Date;
+  timestamp: string;
 }
 
 interface Room {
@@ -35,7 +35,7 @@ export function createRoom(): Room {
     id: roomId,
     createdAt: now,
     expiresAt: now + ROOM_LIFETIME,
-    
+    messages: [],
   };
 
   rooms.set(roomId, room);
@@ -54,4 +54,20 @@ export function getRoom(roomId: string): Room | null {
   }
 
   return room;
+}
+
+export function addMessage(roomId: string, message: Message): boolean {
+  const room = getRoom(roomId);
+  if (!room) {
+    return false;
+  }
+
+  room.messages.push(message);
+
+  // removing 1st elem if > 150
+  if (room.messages.length > 150) {
+    room.messages.shift();
+  }
+
+  return true;
 }
