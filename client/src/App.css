@@ -76,7 +76,7 @@
 /* message input */
 .messageInput {
   display: flex;
-  gap: 8px;
+  gap: 6px;
 }
 
 #username {
@@ -101,4 +101,23 @@
 
   border-left: 3px solid var(--border-color);
   border-right: 3px solid var(--border-color);
+}
+
+/* Message Input */
+.inputBox {
+  border-radius: 8px;
+  /* width: 100%; */
+  padding: 6px;
+  border: 2px solid grey;
+  color: black;
+}
+
+.inputBox:disabled {
+  background-color: beige;
+}
+
+.sendButton {
+  border-radius: 4px;
+  border: grey;
+  padding: 8px;
 }

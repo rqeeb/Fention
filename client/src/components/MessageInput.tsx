@@ -4,6 +4,7 @@ import type { MessageInputProps } from "./types";
 const MessageInput = ({ onSend }: MessageInputProps) => {
   const [username, setUsername] = useState("");
   const [message, setMessage] = useState("");
+  const [isDisabled, setIsDisabled] = useState(false);
 
   function handleUsername(event: React.ChangeEvent<HTMLInputElement>) {
     setUsername(event.target.value);
@@ -17,7 +18,9 @@ const MessageInput = ({ onSend }: MessageInputProps) => {
     if (!username.trim() || !message.trim()) return;
 
     onSend(username.trim(), message.trim());
+
     setMessage("");
+    setIsDisabled(true);
   }
 
   return (
@@ -28,6 +31,9 @@ const MessageInput = ({ onSend }: MessageInputProps) => {
         onChange={handleUsername}
         name="username"
         type="text"
+        disabled={isDisabled}
+        className="inputBox"
+        placeholder="username"
       />
       <input
         id="message"
@@ -35,8 +41,10 @@ const MessageInput = ({ onSend }: MessageInputProps) => {
         onChange={handleMessage}
         name="message"
         type="text"
+        className="inputBox"
+        placeholder="message"
       />
-      <button onClick={processInput}>Send</button>
+      <button className="sendButton" onClick={processInput}>Send</button>
     </div>
   );
 };
