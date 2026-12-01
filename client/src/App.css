@@ -8,14 +8,10 @@
 }
 
 .box {
-  border-left: 3px solid grey;
-  border-right: 3px solid grey;
-
   width: 100%;
   max-width: 850px;
-  height: 100vh;
+  height: 100dvh;
 
-  padding: 25px;
 
   display: flex;
   flex-direction: column;
@@ -92,4 +88,17 @@
 #message {
   flex: 1;
   min-width: 0;
+}
+
+.box,
+.homeBox {
+  width: 100%;
+  max-width: 850px;
+  min-height: 100dvh;
+
+  margin: 0 auto;
+  padding: 25px 35px;
+
+  border-left: 3px solid var(--border-color);
+  border-right: 3px solid var(--border-color);
 }

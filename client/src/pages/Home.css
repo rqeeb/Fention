@@ -244,8 +244,13 @@
   justify-content: center;
 }
 
-
 @media (max-width: 700px) {
+  .homeBox,
+  .box {
+    border-left: none;
+    border-right: none;
+  }
+  
   .homeBox {
     padding: 20px 18px;
   }
