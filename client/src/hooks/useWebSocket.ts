@@ -77,9 +77,9 @@ export function useWebSocket(roomId: string) {
     };
   }, [roomId]);
 
-  function sendMessage(username: string, text: string) {
+  function sendMessage(username: string, text: string): boolean {
     if (!connected || wsRef.current?.readyState !== WebSocket.OPEN) {
-      return;
+      return false;
     }
 
     wsRef.current.send(
@@ -88,6 +88,8 @@ export function useWebSocket(roomId: string) {
         payload: { username, text },
       }),
     );
+
+    return true;
   }
 
   return { messages, sendMessage, connected };

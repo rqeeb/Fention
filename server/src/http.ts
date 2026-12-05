@@ -13,8 +13,8 @@ app.use(
 app.use(express.json());
 
 // create room
-app.post("/room", (_req, res) => {
-  const room = createRoom();
+app.post("/room", async (_req, res) => {
+  const room = await createRoom();
 
   res.status(201).json({
     roomId: room.id,
@@ -41,5 +41,8 @@ app.get("/room/:rooomId", (req, res) => {
     return;
   }
 
-  res.status(200).json(room);
+  res.status(200).json({
+    id: room.id,
+    expiresAt: room.expiresAt,
+  });
 });

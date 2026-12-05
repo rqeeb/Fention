@@ -17,10 +17,15 @@ const MessageInput = ({ onSend }: MessageInputProps) => {
   function processInput() {
     if (!username.trim() || !message.trim()) return;
 
-    onSend(username.trim(), message.trim());
-
-    setMessage("");
-    setIsDisabled(true);
+    const onSendx = onSend(username.trim(), message.trim());
+    if (onSendx!) {
+      setMessage("");
+      setIsDisabled(true);
+      console.log(onSendx);
+    }
+    else{
+      console.log("Message not sent!");
+    }
   }
 
   return (
@@ -44,7 +49,9 @@ const MessageInput = ({ onSend }: MessageInputProps) => {
         className="inputBox"
         placeholder="message"
       />
-      <button className="sendButton" onClick={processInput}>Send</button>
+      <button className="sendButton" onClick={processInput}>
+        Send
+      </button>
     </div>
   );
 };

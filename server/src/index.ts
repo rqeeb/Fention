@@ -4,10 +4,15 @@ import { getRoom } from "./room.js";
 import { app } from "./http.js";
 import { createServer } from "node:http";
 import { addMessage } from "./room.js";
+import { redis } from "./redis.js";
 
 const server = createServer(app);
 
 const wss = new WebSocketServer({ server });
+
+await redis.connect();
+
+console.log(await redis.ping());
 
 server.listen(8080, () => {
   console.log("server running on port 8080");
@@ -70,7 +75,7 @@ wss.on("connection", function (socket) {
         JSON.stringify({
           type: "history",
           payload: {
-            messages:roomData.messages,
+            messages: roomData.messages,
           },
         }),
       );
@@ -90,7 +95,9 @@ wss.on("connection", function (socket) {
         typeof username !== "string" ||
         typeof text !== "string" ||
         !username.trim() ||
-        !text.trim()
+        !text.trim() ||
+        username.trim().length > 30 ||
+        text.trim().length > 2000
       ) {
         return;
       }
